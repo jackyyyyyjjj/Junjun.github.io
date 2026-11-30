@@ -10,7 +10,7 @@ From this directory, run `python3 -m http.server 8000 --bind 127.0.0.1` and open
 
 - **Biography, interests, teaching, and contact** are in `index.html`. If the affiliation or research fields change, update the page description, Open Graph tags, and Person structured data in the same file.
 - **Research** uses one `article.record` per item in `index.html`. Copy the most similar record and edit its title, byline, venue and date, resource links, and optional `details` with an abstract or abstract summary. Keep only applicable fields, use stable section IDs, and point to public publisher or repository records. Published items use `ScholarlyArticle` markup.
-- **CV** is available by email request. After approval, add a public PDF and update both CV links in `index.html`.
+- **CV** links to the public Google Drive PDF used on the existing academic website. When replacing it, update both CV links in `index.html` and check access in a signed-out browser.
 - **Portrait** can be added alongside the profile after approval. Use the `portrait` CSS class and specify the image dimensions and alt text.
 - **Teaching statement** can be linked in the Teaching section when a public version is available.
 - **Styles** live in `assets/site.css`. Palette and font choices are in the `:root` block.
