@@ -1,0 +1,127 @@
+/* Academic homepage. Shared tokens and mobile layout apply to the static HTML. */
+:root {
+  color-scheme: light;
+  --canvas: #fbfbf9;
+  --ink: #242d35;
+  --navy: #18354f;
+  --muted: #4c5c6a;
+  --rule: #d7dfe3;
+  --wash: #eff3f5;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 1.0625rem/1.65 var(--sans);
+}
+h1, h2, h3, h4 {
+  margin: 0;
+  color: var(--navy);
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.2;
+}
+h1 { font-size: clamp(3rem, 8vw, 5rem); letter-spacing: -.045em; }
+h2 { font-size: clamp(1.95rem, 4vw, 2.5rem); }
+h3 { font-size: 1.55rem; }
+h4 { font-size: 1.3rem; }
+p { margin: .65rem 0 0; max-width: 67ch; }
+a { color: var(--navy); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: .14em; }
+:focus-visible { outline: 3px solid #366789; outline-offset: 4px; }
+[id] { scroll-margin-block-start: 1.25rem; }
+.wrap { width: min(57rem, calc(100% - 3rem)); margin-inline: auto; }
+.skip {
+  position: absolute;
+  top: .5rem;
+  left: .5rem;
+  transform: translateY(-160%);
+  z-index: 1;
+  background: white;
+  padding: .5rem .85rem;
+}
+.skip:focus { transform: none; }
+
+.masthead { border-bottom: 1px solid var(--rule); }
+.masthead-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .35rem 1.5rem;
+  padding-block: .9rem;
+}
+.wordmark { font: 1.3rem var(--serif); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: .25rem clamp(.8rem, 3vw, 1.65rem); }
+nav a { font-size: .9rem; padding-block: .38rem; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+
+.profile { padding-block: clamp(2.5rem, 6vw, 4.5rem) 2.25rem; }
+.eyebrow {
+  margin: 0 0 .7rem;
+  font: 650 .875rem/1.5 var(--sans);
+  letter-spacing: .075em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+.position { color: var(--muted); font-size: 1.17rem; margin-bottom: 1rem; }
+.profile-links, .resources { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.2rem; }
+.profile-links { margin-top: 1.35rem; font-size: .95rem; }
+.button {
+  display: inline-block;
+  padding: .47rem .85rem;
+  border: 1px solid var(--navy);
+  border-radius: .2rem;
+  background: var(--navy);
+  color: white;
+  text-decoration: none;
+  font-size: .95rem;
+}
+.button:hover { background: #254c6b; }
+.button span { font-size: .85em; }
+.interests { margin-top: 1.8rem; }
+.interests h2 { font: 650 1rem/1.4 var(--sans); }
+.interests p { color: var(--muted); margin-top: .3rem; }
+.portrait {
+  float: right;
+  width: min(26%, 13rem);
+  height: auto;
+  margin: .25rem 0 1.25rem 2rem;
+  border-radius: .2rem;
+}
+.profile::after { content: ""; display: block; clear: both; }
+
+.page-section { border-top: 1px solid var(--rule); padding-block: 2rem 2.6rem; }
+.featured {
+  background: var(--wash);
+  border-left: 3px solid var(--navy);
+  margin-top: 1.15rem;
+  padding: 1.25rem clamp(1rem, 3vw, 1.6rem);
+}
+.featured h4 { font-size: clamp(1.35rem, 3vw, 1.65rem); }
+.research-group { margin-top: 2.35rem; }
+.research-group .record { padding-block: 1rem; border-bottom: 1px solid var(--rule); }
+.record h4 { overflow-wrap: anywhere; }
+.byline, .venue { font-size: .95rem; color: var(--muted); margin-top: .32rem; }
+.resources { font-size: .9rem; }
+.resources a, summary { padding-block: .2rem; }
+details { margin-top: .4rem; }
+summary { color: var(--navy); cursor: pointer; font-size: .92rem; width: fit-content; }
+details p { margin: .35rem 0 .1rem; font-size: 1rem; }
+
+.courses { margin: .85rem 0 0; }
+.courses div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .05rem 1rem; padding-block: .55rem; border-bottom: 1px solid var(--rule); }
+.courses dd { margin: 0; color: var(--muted); font-size: .95rem; }
+address { margin-top: 1rem; font-style: normal; }
+.footer { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
+
+@media (max-width: 37rem) {
+  .wrap { width: calc(100% - 2rem); }
+  .masthead-inner { flex-direction: column; align-items: flex-start; }
+  .portrait { width: min(34%, 8rem); margin-left: .85rem; }
+  .courses div { display: block; }
+}
