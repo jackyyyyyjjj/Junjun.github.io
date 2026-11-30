@@ -83,6 +83,10 @@ nav a:hover { text-decoration: underline; }
 }
 .button:hover { background: #254c6b; }
 .button span { font-size: .85em; }
+.social-links { list-style: none; padding: 0; margin: .55rem 0 0; }
+.social-links a { display: inline-flex; gap: .38rem; align-items: center; padding: .2rem 0; }
+.social-links svg { width: 1.05rem; height: 1.05rem; flex: none; }
+
 .interests { margin-top: 1.8rem; }
 .interests h2 { font: 650 1rem/1.4 var(--sans); }
 .interests p { color: var(--muted); margin-top: .3rem; }
